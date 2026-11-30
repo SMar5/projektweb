@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   guard:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Do production wolno mergowac tylko master
         if: github.base_ref == 'production' && github.head_ref != 'master'
@@ -14,7 +14,7 @@ jobs:
           echo "Do galezi production mozna mergowac wylacznie master."
           exit 1
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:16
