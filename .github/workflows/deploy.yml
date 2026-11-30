@@ -69,6 +69,7 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_BUILD_ARN }}
           role-external-id: ${{ secrets.AWS_EXTERNAL_ID_BUILD }}
           role-duration-seconds: 900
+          role-skip-session-tagging: true
       - name: Upload do S3
         run: |
           aws s3 cp "dist/nforum-${GITHUB_SHA}.zip" \
