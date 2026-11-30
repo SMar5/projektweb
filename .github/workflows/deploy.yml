@@ -88,6 +88,7 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_DEPLOY_ARN }}
           role-external-id: ${{ secrets.AWS_EXTERNAL_ID_DEPLOY }}
           role-duration-seconds: 3600
+          role-skip-session-tagging: true
       - name: Utworz deployment w CodeDeploy
         id: dep
         env:
