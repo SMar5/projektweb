@@ -1,4 +1,4 @@
-{% extends "layout/../../../templates/layout/default.html" %}
+{% extends "layout/default.html" %}
 
 {% load static %}
 {% load user_filters %}
@@ -45,7 +45,7 @@
                         {% else %}
                             You do not have any alerts.
                         {% endif %}
-                        {% include "components/../../../templates/components/pagination.html" with center=True upper_border=True hideable=True %}
+                        {% include "components/pagination.html" with center=True upper_border=True hideable=True %}
 					</div>
 				</div>
 			</div>
