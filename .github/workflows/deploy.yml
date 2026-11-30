@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:16
@@ -47,7 +47,7 @@ jobs:
       - run: python manage.py test
   build:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: production
     outputs:
       key: ${{ steps.pack.outputs.key }}
@@ -75,7 +75,7 @@ jobs:
             "s3://${{ secrets.S3_BUCKET }}/${{ steps.pack.outputs.key }}"
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: production
     steps:
       - name: AWS - rola deploy
