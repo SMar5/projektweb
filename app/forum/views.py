@@ -7,9 +7,9 @@ from django.shortcuts import render, redirect
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
-from app.members.models import Achievement, Alert
-from app.forum.forms import CreateThreadForm, PostReplyForm, PostDeleteForm
-from app.nforum.errors import insufficient_permission, unknown_thread, unknown_subcategory, unknown_message
+from members.models import Achievement, Alert
+from forum.forms import CreateThreadForm, PostReplyForm, PostDeleteForm
+from nforum.errors import insufficient_permission, unknown_thread, unknown_subcategory, unknown_message
 from .models import *
 
 
@@ -21,7 +21,7 @@ def home_view(request):
         paginator = Paginator(Thread.objects.filter(subcategory__category=forum_config.index_category), 5)
         page = paginator.get_page(request.GET.get('page', 1))
 
-    return render(request, 'forum/templates/forum/home.html', {
+    return render(request, 'forum/home.html', {
         'category': forum_config.index_category,
         'page': page,
         'recent_messages': Message.get_recent_messages(5),
@@ -33,7 +33,7 @@ def home_view(request):
 
 
 def forum_view(request):
-    return render(request, 'forum/templates/forum/index.html', {
+    return render(request, 'forum/index.html', {
         'categories': Category.objects.all(),
         'recent_messages': Message.get_recent_messages(5),
         'thread_count': Thread.objects.count(),
@@ -52,7 +52,7 @@ def thread_view(request, thread_title):
     paginator = Paginator(thread.get_messages(), 10)
     page = paginator.get_page(request.GET.get('page', 1))
 
-    return render(request, 'forum/templates/forum/thread.html', {
+    return render(request, 'forum/thread.html', {
         'thread': thread,
         'page': page,
         'form': PostReplyForm()
@@ -81,12 +81,12 @@ def thread_create_view(request, subcategory_name):
 
             if Thread.objects.filter(title=title).exists():
                 form.add_error('title', "Thread with this name already exists.")
-                return render(request, 'forum/templates/forum/thread-create.html', {'form': form, 'subcategory': subcategory})
+                return render(request, 'forum/thread-create.html', {'form': form, 'subcategory': subcategory})
 
             if prefix is not None:
                 if not ThreadPrefix.objects.filter(name=prefix).exists():
                     form.add_error('prefix', "Unknown thread prefix.")
-                    return render(request, 'forum/templates/forum/thread-create.html', {'form': form, 'subcategory': subcategory})
+                    return render(request, 'forum/thread-create.html', {'form': form, 'subcategory': subcategory})
 
             thread = Thread.objects.create(title=title, author=request.user, subcategory=subcategory, prefix=prefix)
             thread.save()
@@ -98,7 +98,7 @@ def thread_create_view(request, subcategory_name):
 
             return redirect(thread_view, thread_title=thread.title)
 
-    return render(request, 'forum/templates/forum/thread-create.html', {
+    return render(request, 'forum/thread-create.html', {
         'form': form,
         'subcategory': subcategory
     })
@@ -147,7 +147,7 @@ def thread_post_view(request, thread_title):
 
             return redirect(thread_view, thread_title=thread.title)
 
-    return render(request, 'forum/templates/forum/thread.html', {
+    return render(request, 'forum/thread.html', {
         'form': form,
         'thread': thread,
     })
@@ -178,7 +178,7 @@ def message_edit_view(request, message_id):
 
             return redirect(thread_view, thread_title=thread.title)
 
-    return render(request, 'forum/templates/forum/message-edit.html', {
+    return render(request, 'forum/message-edit.html', {
         'form': form,
         'thread': thread,
         'message': message
@@ -209,7 +209,7 @@ def message_remove_view(request, message_id):
                 message.delete()
                 return redirect('forum-thread', thread_title=thread.title)
 
-    return render(request, 'forum/templates/forum/message-delete.html', {
+    return render(request, 'forum/message-delete.html', {
         'form': form,
         'thread': thread,
         'message': message
@@ -259,7 +259,7 @@ def subcategory_view(request, subcategory_name):
     paginator = Paginator(Thread.objects.filter(subcategory=subcategory).order_by("-pinned"), 12)
     page = paginator.get_page(request.GET.get('page', 1))
 
-    return render(request, 'forum/templates/forum/subcategory.html', {
+    return render(request, 'forum/subcategory.html', {
         'subcategory': subcategory,
         'page': page,
     })

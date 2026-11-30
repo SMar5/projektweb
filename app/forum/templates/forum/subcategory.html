@@ -1,4 +1,4 @@
-{% extends "layout/../../../templates/layout/default.html" %}
+{% extends "layout/default.html" %}
 
 {% load static %}
 {% load user_filters %}
@@ -30,7 +30,7 @@
                         <small>(You need to be logged in order to create a thread.)</small>
                     {% endif %}
                 </div>
-                {% include "components/../../../templates/components/pagination.html" %}
+                {% include "components/pagination.html" %}
 				{% if not page.object_list %}
                     <hr>
 					There are no threads in this subcategory yet.
@@ -72,7 +72,7 @@
                         <small>(You need to be logged in order to create a thread.)</small>
                     {% endif %}
                 </div>
-                {% include "components/../../../templates/components/pagination.html" %}
+                {% include "components/pagination.html" %}
 			</div>
 		</div>
 	</div>
