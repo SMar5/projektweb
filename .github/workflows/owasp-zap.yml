@@ -1,0 +1,26 @@
+name: OWASP ZAP Security Scan
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+  
+jobs:
+  zap-scan:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: OWASP ZAP Baseline Scan
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: 'https://duvpy1uarbxiz.cloudfront.net'
+          fail_action: false
